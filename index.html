@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teczi - Plataforma de Cursos en Línea</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     Agregar pantalla de login/registro 
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-container">
+            <h1 class="auth-logo">🎓 Teczi</h1>
+            <p class="auth-tagline">Tu plataforma de aprendizaje en línea</p>
+            
+            <div id="login-form" class="auth-form">
+                <h2>Iniciar Sesión</h2>
+                <input type="text" id="login-username" placeholder="Usuario" class="auth-input">
+                <input type="password" id="login-password" placeholder="Contraseña" class="auth-input">
+                <button onclick="iniciarSesion()" class="btn btn-primary btn-block">Entrar</button>
+                <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="mostrarRegistro()">Regístrate aquí</a></p>
+            </div>
+            
+            <div id="registro-form" class="auth-form" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <input type="text" id="registro-username" placeholder="Usuario" class="auth-input">
+                <input type="email" id="registro-email" placeholder="Email" class="auth-input">
+                <input type="text" id="registro-nombre" placeholder="Nombre completo" class="auth-input">
+                <input type="password" id="registro-password" placeholder="Contraseña (mín. 6 caracteres)" class="auth-input">
+                <button onclick="registrarUsuario()" class="btn btn-success btn-block">Registrarse</button>
+                <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin()">Inicia sesión aquí</a></p>
+            </div>
+            
+            <div id="auth-message" class="auth-message"></div>
+        </div>
+    </div>
+
+     Pantalla principal (oculta hasta login) 
+    <div id="main-app" style="display: none;">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div>
+                        <h1 class="logo">🎓 Teczi</h1>
+                        <p class="tagline">Tu plataforma de aprendizaje en línea</p>
+                    </div>
+                    <div class="user-info">
+                        <span id="user-name">Usuario</span>
+                        <button onclick="cerrarSesion()" class="btn btn-logout">Cerrar Sesión</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <div class="actions-panel">
+                    <h2>Panel de Control</h2>
+                    <div class="button-group">
+                        <button onclick="listarCursos()" class="btn btn-primary">
+                            📚 Ver Cursos
+                        </button>
+                        <button onclick="agregarCurso()" class="btn btn-success">
+                            ➕ Agregar Curso
+                        </button>
+                        <button onclick="listarAlumnos()" class="btn btn-info">
+                            👥 Ver Alumnos
+                        </button>
+                        <button onclick="registrarAlumno()" class="btn btn-secondary">
+                            👤 Registrar Alumno
+                        </button>
+                        <button onclick="inscribirAlumno()" class="btn btn-accent">
+                            ✍️ Inscribir a Curso
+                        </button>
+                        <button onclick="verInscripciones()" class="btn btn-warning">
+                            📋 Ver Inscripciones
+                        </button>
+                    </div>
+                </div>
+
+                <div id="resultado" class="resultado-panel"></div>
+                
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Cargando...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2025 Teczi - Plataforma de Cursos. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
